@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import InteractiveCursor from './components/InteractiveCursor';
 import GalaxySphere from './components/GalaxySphere';
-import CommandPalette from './components/CommandPalette';
 import SoundSystem from './components/SoundSystem';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -116,13 +115,6 @@ export default function App() {
 
       {/* Floating sound orchestrator */}
       <SoundSystem audioEnabled={audioEnabled} onToggleAudio={handleToggleAudio} />
-
-      {/* Keyboard control command palette */}
-      <CommandPalette 
-        onDownloadResume={handleDownloadResume} 
-        audioEnabled={audioEnabled} 
-        onToggleAudio={handleToggleAudio} 
-      />
 
       {/* Floating sticky quick contact sidebar portal */}
       <QuickConnect />

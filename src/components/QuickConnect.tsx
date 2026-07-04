@@ -22,6 +22,19 @@ export default function QuickConnect() {
         <motion.button
           id="quick-connect-sticky-btn"
           onClick={() => setIsOpen(!isOpen)}
+          animate={!isOpen ? {
+            y: [0, -16, 0, -6, 0, 0]
+          } : {
+            y: 0
+          }}
+          transition={!isOpen ? {
+            duration: 2.2,
+            repeat: Infinity,
+            repeatDelay: 1,
+            ease: "easeInOut"
+          } : {
+            duration: 0.2
+          }}
           whileHover={{ scale: 1.1, x: -2 }}
           whileTap={{ scale: 0.95 }}
           className="relative w-12 h-12 rounded-full border-2 border-black bg-white flex items-center justify-center shadow-notion hover:shadow-notion-lg text-black transition-all cursor-pointer group"
