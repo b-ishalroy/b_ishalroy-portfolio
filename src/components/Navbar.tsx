@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Command, Flame, Layers, Mail, Compass, HelpCircle, Github, Linkedin, Instagram, MessageCircle, Codepen } from 'lucide-react';
+import { triggerClickSound, triggerHoverSound } from '../utils/soundHelper';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,6 +55,7 @@ export default function Navbar() {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
+    triggerClickSound();
     const targetId = href.replace('#', '');
     const element = document.getElementById(targetId);
     if (element) {
@@ -83,8 +85,10 @@ export default function Navbar() {
               href="#hero"
               onClick={(e) => {
                 e.preventDefault();
+                triggerClickSound();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              onMouseEnter={triggerHoverSound}
               className="flex items-center gap-2.5 group cursor-pointer"
             >
               <div className="relative w-8 h-8 rounded bg-white border border-black flex items-center justify-center transition-all duration-300 group-hover:scale-105 shadow-notion-sm">
@@ -106,6 +110,7 @@ export default function Navbar() {
                     key={item.name}
                     href={item.href}
                     onClick={(e) => handleNavClick(e, item.href)}
+                    onMouseEnter={triggerHoverSound}
                     className={`px-3.5 py-1 rounded text-xs font-mono font-medium uppercase tracking-wider transition-all duration-200 relative ${
                       isActive
                         ? 'text-black bg-white shadow-notion-sm'
@@ -129,6 +134,8 @@ export default function Navbar() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={triggerClickSound}
+                    onMouseEnter={triggerHoverSound}
                     className={`text-neutral-500 transition-colors duration-200 ${social.hoverColor}`}
                     title={social.label}
                   >
@@ -142,6 +149,7 @@ export default function Navbar() {
             <a
               href="#projects"
               onClick={(e) => handleNavClick(e, '#projects')}
+              onMouseEnter={triggerHoverSound}
               className="relative px-5 py-2 overflow-hidden rounded border border-black text-xs font-mono uppercase tracking-widest font-bold bg-white text-black shadow-notion-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-notion transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-notion-sm"
             >
               <span>View Projects</span>
@@ -151,7 +159,11 @@ export default function Navbar() {
           {/* Mobile Menu Trigger */}
           <div className="flex md:hidden">
             <button
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => {
+                setIsOpen(!isOpen);
+                triggerClickSound();
+              }}
+              onMouseEnter={triggerHoverSound}
               className="text-black hover:text-neutral-700 focus:outline-none p-1.5 rounded border border-black bg-white shadow-notion-sm transition-all active:scale-95"
             >
               {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -172,6 +184,7 @@ export default function Navbar() {
                   key={item.name}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.href)}
+                  onMouseEnter={triggerHoverSound}
                   className={`flex items-center gap-3 px-4 py-3 rounded text-xs font-mono uppercase tracking-wide transition-all ${
                     isActive
                       ? 'bg-neutral-100 text-black border border-black shadow-notion-sm font-bold'
@@ -187,6 +200,7 @@ export default function Navbar() {
               <a
                 href="#projects"
                 onClick={(e) => handleNavClick(e, '#projects')}
+                onMouseEnter={triggerHoverSound}
                 className="w-full flex items-center justify-center py-3 text-center text-xs font-mono font-bold uppercase tracking-widest rounded border border-black bg-white text-black shadow-notion"
               >
                 View Projects
@@ -204,6 +218,8 @@ export default function Navbar() {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={triggerClickSound}
+                    onMouseEnter={triggerHoverSound}
                     className="w-9 h-9 rounded border border-black bg-white flex items-center justify-center shadow-notion-sm hover:shadow-notion hover:-translate-y-0.5 text-neutral-600 hover:text-black transition-all"
                     title={social.label}
                   >

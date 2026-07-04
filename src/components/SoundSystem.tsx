@@ -160,6 +160,70 @@ export default function SoundSystem({ audioEnabled, onToggleAudio }: SoundSystem
     };
   }, [audioEnabled]);
 
+  // Audio effects dispatcher for interactive hover/clicks
+  useEffect(() => {
+    const handlePlaySound = (e: Event) => {
+      if (!audioEnabled) return;
+      
+      const customEvent = e as CustomEvent<{ type: 'click' | 'hover' }>;
+      const soundType = customEvent.detail?.type;
+      
+      try {
+        if (!audioContextRef.current) {
+          audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)();
+        }
+        
+        const ctx = audioContextRef.current;
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+        
+        const now = ctx.currentTime;
+        
+        if (soundType === 'click') {
+          const osc = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(650, now);
+          osc.frequency.exponentialRampToValueAtTime(120, now + 0.06);
+          
+          gainNode.gain.setValueAtTime(0.04, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          
+          osc.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          
+          osc.start(now);
+          osc.stop(now + 0.06);
+        } else if (soundType === 'hover') {
+          const osc = ctx.createOscillator();
+          const gainNode = ctx.createGain();
+          
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1100, now);
+          osc.frequency.exponentialRampToValueAtTime(700, now + 0.02);
+          
+          gainNode.gain.setValueAtTime(0.01, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+          
+          osc.connect(gainNode);
+          gainNode.connect(ctx.destination);
+          
+          osc.start(now);
+          osc.stop(now + 0.02);
+        }
+      } catch (err) {
+        console.warn('Failed to play interactive sound effect:', err);
+      }
+    };
+
+    window.addEventListener('play-sound', handlePlaySound);
+    return () => {
+      window.removeEventListener('play-sound', handlePlaySound);
+    };
+  }, [audioEnabled]);
+
   return (
     <div className="fixed top-5 right-24 z-50 flex items-center gap-2">
       <button
