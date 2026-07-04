@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Command, Flame, Layers, Mail, Compass, HelpCircle } from 'lucide-react';
+import { Menu, X, Command, Flame, Layers, Mail, Compass, HelpCircle, Github, Linkedin, Instagram, MessageCircle, Codepen } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +12,14 @@ export default function Navbar() {
     { name: 'About', href: '#about', icon: HelpCircle },
     { name: 'Skills', href: '#skills', icon: Layers },
     { name: 'Projects', href: '#projects', icon: Flame },
+  ];
+
+  const socialLinks = [
+    { id: 'nav-whatsapp', icon: MessageCircle, url: "https://wa.me/6033501757?text=Hi%20Bishal,%20I'm%20interested%20in%20your%20services!", label: 'WhatsApp', hoverColor: 'hover:text-emerald-500' },
+    { id: 'nav-github', icon: Github, url: 'https://github.com/b-ishalroy', label: 'GitHub', hoverColor: 'hover:text-neutral-900' },
+    { id: 'nav-linkedin', icon: Linkedin, url: 'https://www.linkedin.com/in/bisharoy2002/', label: 'LinkedIn', hoverColor: 'hover:text-blue-500' },
+    { id: 'nav-instagram', icon: Instagram, url: 'https://www.instagram.com/b_ishalroy', label: 'Instagram', hoverColor: 'hover:text-pink-500' },
+    { id: 'nav-codepen', icon: Codepen, url: 'https://codepen.io/b_ishalroy', label: 'CodePen', hoverColor: 'hover:text-yellow-600' },
   ];
 
   useEffect(() => {
@@ -110,6 +118,26 @@ export default function Navbar() {
               })}
             </div>
 
+            {/* Social media links */}
+            <div className="flex items-center gap-4 border-l border-black/10 pl-5">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.id}
+                    id={social.id}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`text-neutral-500 transition-colors duration-200 ${social.hoverColor}`}
+                    title={social.label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
+            </div>
+
             {/* Premium CTA Button with black shadow type */}
             <a
               href="#projects"
@@ -163,6 +191,26 @@ export default function Navbar() {
               >
                 View Projects
               </a>
+            </div>
+
+            {/* Mobile Social Links */}
+            <div className="pt-6 border-t border-black/10 flex items-center justify-center gap-5">
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
+                return (
+                  <a
+                    key={social.id + '-mobile'}
+                    id={social.id + '-mobile'}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-9 h-9 rounded border border-black bg-white flex items-center justify-center shadow-notion-sm hover:shadow-notion hover:-translate-y-0.5 text-neutral-600 hover:text-black transition-all"
+                    title={social.label}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
